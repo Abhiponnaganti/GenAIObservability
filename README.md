@@ -127,7 +127,8 @@ Dashboard
 │   └── requirements.txt
 ├── demo-agent/
 ├── docs/
-│   └── screenshots/
+│   ├── assets/
+│   └── interview-notes.md
 ├── frontend/
 │   ├── public/
 │   └── src/
@@ -150,7 +151,7 @@ Dashboard
 | `backend/app/routers/` | FastAPI route definitions. | Keeps HTTP concerns thin and delegates query work to services. |
 | `backend/app/services/` | Trace reconstruction, summary stats, analytics queries, and failure grouping. | Holds the backend behavior that is independent of HTTP routing. |
 | `demo-agent/` | A small instrumented workload that can emit OTLP spans. | Demonstrates the live instrumentation path without requiring real provider calls. |
-| `docs/` | Interview notes and screenshot placeholders. | Keeps public project materials outside source code. |
+| `docs/` | Interview notes and supporting README assets. | Keeps public project materials outside source code. |
 | `frontend/src/api/` | Browser API client. | Centralizes backend URL handling and fetch behavior. |
 | `frontend/src/components/` | Reusable visual components such as charts, span tree, waterfall, and failure cards. | Keeps page files focused on workflow and state. |
 | `frontend/src/pages/` | Trace Explorer, Trace Detail, Analytics, and Failure Groups. | Maps directly to the main dashboard views. |
@@ -293,6 +294,10 @@ make seed-rich
 
 Creates a local virtual environment for the seeder if needed, installs the ClickHouse client dependency, resets demo rows, and inserts a useful synthetic dataset.
 
+A completed rich seed run should finish with totals like the following, showing roughly 313K traces and 3M spans inserted in under a minute:
+
+![Completed rich seed run showing generated trace and span totals](docs/assets/seed-complete.png)
+
 ```bash
 make counts
 ```
@@ -324,21 +329,3 @@ make failures
 9. Review token and estimated cost breakdowns.
 10. Open Failure Groups.
 11. Inspect recurring failures and open example traces.
-
-## Screenshots
-
-### Trace Explorer
-
-Placeholder: `docs/screenshots/trace-explorer.png`
-
-### Trace Detail
-
-Placeholder: `docs/screenshots/trace-detail.png`
-
-### Analytics
-
-Placeholder: `docs/screenshots/analytics.png`
-
-### Failure Groups
-
-Placeholder: `docs/screenshots/failure-groups.png`
